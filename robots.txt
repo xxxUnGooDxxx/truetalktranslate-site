@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://xxxungoodxxx.github.io/truetalktranslate-site/sitemap.xml
