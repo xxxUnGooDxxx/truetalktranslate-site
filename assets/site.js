@@ -37,6 +37,12 @@ if (catalog) {
   const results = document.querySelectorAll('#results dd');
   const ru = document.documentElement.lang === 'ru';
   const t = (a,b) => ru?a:b;
+  const params = new URLSearchParams(location.search);
+  const a = params.get('from'), b = params.get('to');
+  if (a !== b && Object.prototype.hasOwnProperty.call(models,a) && Object.prototype.hasOwnProperty.call(models,b)) {
+    from.value = a;
+    to.value = b;
+  }
   const refresh = () => {
     const source = models[from.value], target = models[to.value];
     const values = ['Tencent HY-MT3',source.speech || t('Используйте клавиатуру','Use the keyboard'),
