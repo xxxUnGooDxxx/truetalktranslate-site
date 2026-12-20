@@ -6,6 +6,45 @@
 <title>Face-to-face translation on one phone | TrueTalkTranslate</title>
 <meta name="description" content="Put the phone on the table between you. The top half of the screen turns towards your partner so you can each read from your own side.">
 <meta name="theme-color" content="#ffffff">
+<script>
+(() => {
+  const root = document.documentElement;
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const tint = document.querySelector('meta[name="theme-color"]');
+  const key = 'ttt-theme';
+  let preference;
+  try { preference = localStorage.getItem(key); } catch {}
+  function apply() {
+    const dark = preference === 'dark' || (preference !== 'light' && system.matches);
+    root.dataset.theme = dark ? 'dark' : 'light';
+    tint.content = dark ? '#0d192c' : '#ffffff';
+    const button = document.getElementById('theme');
+    if (button) {
+      const label = dark ? button.dataset.light : button.dataset.dark;
+      button.title = label;
+      button.setAttribute('aria-label', label);
+      button.hidden = false;
+    }
+  }
+  apply();
+  system.addEventListener?.('change', apply);
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = event.newValue;
+      apply();
+    }
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    const button = document.getElementById('theme');
+    button.addEventListener('click', () => {
+      preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(key, preference); } catch {}
+      apply();
+    });
+    apply();
+  });
+})();
+</script>
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Face-to-face translation on one phone | TrueTalkTranslate">
@@ -29,7 +68,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="wrap bar"><a class="brand" href="https://truetalktranslate.com/en/"><img width="50" height="43" src="../../assets/brand.svg" alt=""><span>TrueTalk<span>Translate</span></span></a>
 <nav id="menu" aria-label="Main navigation"><a href="https://truetalktranslate.com/en/#features">Features</a><a href="https://truetalktranslate.com/en/#languages">Languages</a><a href="https://truetalktranslate.com/en/#setup">Get started</a><a href="https://truetalktranslate.com/en/#faq">FAQ</a></nav>
-<div class="tools"><a class="locale" lang="ru" hreflang="ru" href="https://truetalktranslate.com/rezhim-naprotiv/" aria-label="Русский"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>RU</a>
+<div class="tools"><button id="theme" type="button" data-light="Switch to light mode" data-dark="Switch to dark mode" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.3"/><path d="M12 1.5v2m0 17v2M1.5 12h2m17 0h2M4.6 4.6 6 6m12 12 1.4 1.4M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></button><a class="locale" lang="ru" hreflang="ru" href="https://truetalktranslate.com/rezhim-naprotiv/" aria-label="Русский"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>RU</a>
 <a class="download" href="https://www.rustore.ru/catalog/app/app.truetalktranslate"><img width="29" height="29" src="../../assets/store.svg" alt="">Get it on RuStore</a><button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Menu" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div></div></header>
 <main id="content">
 <article class="guide"><div class="guide-top"><div class="wrap"><div class="symbol"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M5 12h14M10 8l2-2 2 2m-4 8 2 2 2-2"/></svg></div><h1>Face-to-face translation on one phone</h1><p>Put the phone on the table between you. The top half of the screen turns towards your partner so you can each read from your own side.</p><div class="actions"><a class="download" href="https://www.rustore.ru/catalog/app/app.truetalktranslate"><img width="29" height="29" src="../../assets/store.svg" alt="">Get it on RuStore</a><button class="qr" type="button" aria-haspopup="dialog" aria-controls="code" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM12 3v2m0 4v3H8m-5 0h1m11 0h3m3 0v3m-9 0v3h3v3m-3 0h.1m5-6h1v3h3m0 3h-2"/></svg>QR code</button></div></div></div>
